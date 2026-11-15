@@ -9,6 +9,7 @@ import type {
 } from "./series/types";
 
 import { ANameOfHerOwn } from "./series/wo-jiao-xu-ai-li";
+import { CrisisRules } from "./series/gong-guan-fa-ze";
 import { DoomsdayMountainLodge } from "./series/mo-ri-shan-su";
 import { BackAt100KilosIDebutAsTheCenter } from "./series/chong-hui-200-jin-wo-c-wei-chu-dao";
 import { HowToBeYourOwnLittleSister } from "./series/lin-man-bu-man";
@@ -38,6 +39,7 @@ export const seriesCatalog: Series[] = [
   OvernightStar,
   ArenaEarth,
   BackAt100KilosIDebutAsTheCenter,
+  CrisisRules,
 ];
 
 export type {
