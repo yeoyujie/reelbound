@@ -86,5 +86,13 @@ export const CrisisRules: Series = {
       },
       videoId: "7703864788576668966",
     },
+    {
+      kind: "compilation",
+      description: {
+        en: "All of season 1 in one 160-minute cut. Season 1 is finally complete.",
+        zh: "第一季合集，160分钟超长爽看版。第一季终于完结。",
+      },
+      videoId: "7711378428754234687",
+    },
   ],
 };
