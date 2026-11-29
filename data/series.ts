@@ -22,6 +22,7 @@ import { TheAgeOfNewSpecies } from "./series/gui-xu";
 import { TheLaidOffGirl } from "./series/bei-cai-diao-de-nv-hai";
 import { TheLongLifeInitiative } from "./series/mi-shou-ji-hua";
 import { Millie } from "./series/zhao-di";
+import { InfiniteRevival } from "./series/wu-xian-fu-huo";
 
 /**
  * Ordered series catalogue. Move entries here to change their homepage order.
@@ -42,6 +43,7 @@ export const seriesCatalog: Series[] = [
   BackAt100KilosIDebutAsTheCenter,
   CrisisRules,
   Millie,
+  InfiniteRevival,
 ];
 
 export type {
