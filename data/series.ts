@@ -30,20 +30,20 @@ import { InfiniteRevival } from "./series/wu-xian-fu-huo";
  */
 export const seriesCatalog: Series[] = [
   TheLaidOffGirl,
-  TheAgeOfNewSpecies,
-  Nova,
-  DoomsdayMountainLodge,
-  SuddenlyRichFamily,
-  ANameOfHerOwn,
   FileZero,
-  HowToBeYourOwnLittleSister,
-  TheLongLifeInitiative,
-  OvernightStar,
+  Nova,
   ArenaEarth,
-  BackAt100KilosIDebutAsTheCenter,
+  OvernightStar,
+  TheAgeOfNewSpecies,
   CrisisRules,
-  Millie,
+  TheLongLifeInitiative,
+  DoomsdayMountainLodge,
   InfiniteRevival,
+  SuddenlyRichFamily,
+  Millie,
+  HowToBeYourOwnLittleSister,
+  ANameOfHerOwn,
+  BackAt100KilosIDebutAsTheCenter,
 ];
 
 export type {
