@@ -86,5 +86,25 @@ export const ArenaEarth: Series = {
       description: { en: "A new mythic species joins the battle!", zh: "新的神话种加入战场！" },
       videoId: "7705002230093376889",
     },
+    {
+      description: { en: "Yinglong returns!", zh: "应龙归来！" },
+      videoId: "7707545323523185393",
+    },
+    {
+      description: { en: "Yinglong vs. Jiufeng…", zh: "应龙VS九凤……" },
+      videoId: "7710200393875197247",
+    },
+    {
+      description: { en: "Chaos is coming…", zh: "纷乱将至……" },
+      videoId: "7712775045868801343",
+    },
+    {
+      description: { en: "A base-swap gambit…", zh: "换家战术……" },
+      videoId: "7716539506857479458",
+    },
+    {
+      description: { en: "The battle escalates…", zh: "战局升级……" },
+      videoId: "7718033250123320576",
+    },
   ],
 };

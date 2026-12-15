@@ -198,5 +198,9 @@ export const SuddenlyRichFamily: Series = {
       },
       videoId: "7704984154647520421",
     },
+    { title: { en: "Zhao Yiming: Did You Miss Me?", zh: "赵一铭 你们有想我吗" }, videoId: "7708692727337473977" },
+    { title: { en: "Wait, England Has Ninjas?", zh: "不是 英国这地方还有忍者啊" }, videoId: "7709805853817791481" },
+    { title: { en: "Braving an English Farm Stay", zh: "勇闯英国农家乐" }, videoId: "7713088607753958373" },
+    { title: { en: "Why Does Uncle Zhang Want to Be Our Butler?", zh: "张叔为啥要当我们管家啊" }, videoId: "7717231014157994169" },
   ],
 };

@@ -37,5 +37,9 @@ export const TheAgeOfNewSpecies: Series = {
     { season: 2, title: { en: "Symbiosis", zh: "共生" }, videoId: "7696656382216424738" },
     { season: 2, title: { en: "The Gathering Storm", zh: "风雨欲来" }, videoId: "7699514574873169193" },
     { season: 2, title: { en: "Black Rain", zh: "黑雨" }, videoId: "7704198847576165672" },
+    { season: 2, title: { en: "Awakening of Insects", zh: "惊蛰" }, videoId: "7707521545677163810" },
+    { season: 2, title: { en: "Beacon", zh: "明灯" }, videoId: "7710876603785514240" },
+    { season: 2, title: { en: "Phase Change", zh: "相变" }, videoId: "7716416010256993572" },
+    { season: 2, title: { en: "Unearthed", zh: "出土" }, videoId: "7718106415562296585" },
   ],
 };

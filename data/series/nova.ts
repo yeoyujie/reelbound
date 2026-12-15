@@ -31,5 +31,9 @@ export const Nova: Series = {
     { title: { en: "Up the Mountain", zh: "上山" }, videoId: "7703401383600765819" },
     { title: { en: "Confession", zh: "坦白" }, videoId: "7704942772398610249" },
     { title: { en: "Breaking Out", zh: "破圈" }, videoId: "7706842602713496561" },
+    {
+      description: { en: "The season 1 finale.", zh: "第一季大结局。" },
+      videoId: "7713532483900770298",
+    },
   ],
 };

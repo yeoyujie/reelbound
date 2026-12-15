@@ -94,5 +94,10 @@ export const CrisisRules: Series = {
       },
       videoId: "7711378428754234687",
     },
+    {
+      kind: "special",
+      title: { en: "Dream", zh: "梦" },
+      videoId: "7717204391804474239",
+    },
   ],
 };

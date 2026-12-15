@@ -79,5 +79,28 @@ export const TheLongLifeInitiative: Series = {
       },
       videoId: "7702648178377608482",
     },
+    { videoId: "7708037574299749647" },
+    { videoId: "7710705625570807090" },
+    {
+      description: { en: "The season 1 finale.", zh: "第一季最终章。" },
+      videoId: "7713498801616588086",
+    },
+    {
+      kind: "special",
+      title: { en: "Characters", zh: "人物篇" },
+      description: {
+        en: "An introduction to the main characters.",
+        zh: "主角人物介绍篇。",
+      },
+      videoId: "7716769953289899283",
+    },
+    {
+      kind: "compilation",
+      description: {
+        en: "Season 1 as one 80-minute Chinese-style sci-fi film, made by one person over 1,800 hours.",
+        zh: "1人，历经1800小时制作的80分钟国风科幻大电影。",
+      },
+      videoId: "7716989229078809910",
+    },
   ],
 };

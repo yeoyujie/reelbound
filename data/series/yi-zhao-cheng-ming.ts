@@ -24,5 +24,12 @@ export const OvernightStar: Series = {
     { title: { en: "The Plunge", zh: "纵身" }, videoId: "7699011535721999721" },
     { title: { en: "Weightless", zh: "失重" }, videoId: "7702109893759237242" },
     { title: { en: "Carnage", zh: "修罗" }, videoId: "7705743672080646729" },
+    { title: { en: "Curtain Call", zh: "落幕" }, videoId: "7709780774761732715" },
+    { title: { en: "Cornered", zh: "困兽" }, videoId: "7714274132145346707" },
+    {
+      title: { en: "Endgame", zh: "破局" },
+      description: { en: "The season 1 finale.", zh: "第一季大结局。" },
+      videoId: "7716579581902375807",
+    },
   ],
 };

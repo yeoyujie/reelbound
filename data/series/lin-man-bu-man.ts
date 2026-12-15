@@ -21,5 +21,7 @@ export const HowToBeYourOwnLittleSister: Series = {
     { title: { en: "Something Beautiful", zh: "美好" }, videoId: "7703522155195108646" },
     { title: { en: "Conflict", zh: "矛盾" }, videoId: "7704620794789268774" },
     { title: { en: "The Scheme", zh: "阴谋" }, videoId: "7706938246525160731" },
+    { videoId: "7711274404788866358" },
+    { videoId: "7717978454339161398" },
   ],
 };

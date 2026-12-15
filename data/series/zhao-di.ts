@@ -42,5 +42,13 @@ export const Millie: Series = {
     },
     { videoId: "7709445411940863266" },
     { videoId: "7712097679932755235" },
+    { videoId: "7716482301235907874" },
+    {
+      description: {
+        en: "Someone I hated died three years ago, yet here they are, standing before me alive. Did they come back from the dead, or is this a trap set for me?",
+        zh: "我恨的人去世了三年，此刻却活生生站在我面前。到底是死而复生，还是一场针对我的局？",
+      },
+      videoId: "7719077612320066867",
+    },
   ],
 };

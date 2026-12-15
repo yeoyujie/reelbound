@@ -337,6 +337,13 @@ export const InfiniteRevival: Series = {
     },
     {
       description: {
+        en: "I only went into a dungeon, and it dumped me in the underworld?",
+        zh: "进个副本而已，给我干地府来了？",
+      },
+      videoId: "7709062056325958922",
+    },
+    {
+      description: {
         en: "I've ended up in the underworld? Ox-Head and Horse-Face… the Black and White Impermanence??",
         zh: "给我干地府来了？牛头马面…黑白无常？？",
       },
@@ -418,6 +425,92 @@ export const InfiniteRevival: Series = {
         zh: "救活学妹后被“偷袭”，第一次完成捉鬼任务。",
       },
       videoId: "7713515320292005504",
+    },
+    {
+      description: {
+        en: "On the run, he meets an “old acquaintance”, and a wild evil ghost appears in the fallen zone?",
+        zh: "逃亡过程中偶遇“老熟人”，沦陷区出现野生恶鬼？",
+      },
+      videoId: "7713886661385538867",
+    },
+    {
+      description: {
+        en: "He hunts down the wild evil ghost, and it turns out to be hiding an egg?",
+        zh: "缉拿野生恶鬼，竟然还藏了一个蛋？",
+      },
+      videoId: "7714257091464154410",
+    },
+    {
+      label: { en: "Episodes 62–63", zh: "第62–63集" },
+      description: {
+        en: "He stumbles on a “soul egg” and sets a trap for the coming battle!",
+        zh: "意外发现“魂蛋”，布下陷阱准备大战！",
+      },
+      videoId: "7716411337156431155",
+    },
+    {
+      episode: 64,
+      description: {
+        en: "Taking on a crowd of four-star foes head-on, he breaks through with an unbeatable trap.",
+        zh: "正面迎战众多四星，配合无敌陷阱破局。",
+      },
+      videoId: "7716483730595958043",
+    },
+    {
+      description: {
+        en: "The unbeatable trap brings down his sworn enemy, but has an ascended expert appeared?!",
+        zh: "配合无敌陷阱拿下死敌，登阶强者出现？！",
+      },
+      videoId: "7716854654776249627",
+    },
+    {
+      description: {
+        en: "An ascended expert appears! And the one who comes to save me is…",
+        zh: "出现登阶强者！来救我的竟然是……",
+      },
+      videoId: "7717228099854667058",
+    },
+    {
+      description: {
+        en: "Surrounded by two ascended experts, he never expected who would come to the rescue at death's door.",
+        zh: "两大登阶围剿，临死前没想到是他来救场。",
+      },
+      videoId: "7717597602195279155",
+    },
+    {
+      description: {
+        en: "Leaving the central region to avoid a great battle, he gets pulled into Ghost Story City, an unbeatable dungeon.",
+        zh: "离开中部避免大战，意外卷进【怪谈城】无解副本。",
+      },
+      videoId: "7717968273039461647",
+    },
+    {
+      description: {
+        en: "Is Sadako my next-door neighbour? An old acquaintance turns up in Ghost Story City.",
+        zh: "我家隔壁是贞子？怪谈城遇到老熟人。",
+      },
+      videoId: "7718339446080310563",
+    },
+    {
+      description: {
+        en: "I've become an anomaly, and now I'm the dungeon boss.",
+        zh: "我成诡异了，要当副本BOSS了。",
+      },
+      videoId: "7718710502272060722",
+    },
+    {
+      description: {
+        en: "Recognised by acquaintances in my own dungeon, who keep “helping” me.",
+        zh: "在我的副本被熟人认出，一直在给我“帮忙”。",
+      },
+      videoId: "7719081552562425131",
+    },
+    {
+      description: {
+        en: "As the anomaly boss, I toy with every player in the dungeon as they pass the test.",
+        zh: "作为诡异BOSS，玩弄副本内所有玩家通过考核。",
+      },
+      videoId: "7719452485366091044",
     },
   ],
 };
