@@ -62,7 +62,6 @@ export const dictionaries = {
     introTitle: ["Start with one story.", "Stay for the next episode."],
     introCopy:
       "A curated selection of AI-generated Chinese series. Stories with the tension, feeling, and momentum to earn your next episode.",
-    exploreCollection: "Explore the collection",
     heroEyebrow: "Reelbound pick",
     heroAction: "Watch episode 1",
     heroVideoLabel: "Atmospheric preview for the featured series",
@@ -220,7 +219,6 @@ export const dictionaries = {
     introEyebrow: "精选抖音 AI 短剧",
     introTitle: ["从一部好剧开始。", "一集一集看下去。"],
     introCopy: "精选抖音 AI 短剧系列，让每一集都值得继续看下去。",
-    exploreCollection: "浏览系列",
     heroEyebrow: "Reelbound 精选",
     heroAction: "观看第 1 集",
     heroVideoLabel: "本期精选系列的氛围预告",

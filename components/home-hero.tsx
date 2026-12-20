@@ -10,7 +10,6 @@ type HomeHeroProps = {
   description: string;
   actionLabel: string;
   actionHref: string;
-  scrollLabel: string;
   videoLabel: string;
   poster: string;
 };
@@ -21,7 +20,6 @@ export function HomeHero({
   description,
   actionLabel,
   actionHref,
-  scrollLabel,
   videoLabel,
   poster,
 }: HomeHeroProps) {
@@ -103,11 +101,6 @@ export function HomeHero({
           {actionLabel} <span aria-hidden="true">↗</span>
         </Link>
       </div>
-
-      <a className="home-hero-scroll" href="#series">
-        <span>{scrollLabel}</span>
-        <span aria-hidden="true">↓</span>
-      </a>
     </section>
   );
 }

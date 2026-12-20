@@ -42,7 +42,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         description={featuredDescription}
         eyebrow={dictionary.heroEyebrow}
         poster={featuredSeries.thumbnail ?? "/images/hero/story-01.jpg"}
-        scrollLabel={dictionary.exploreCollection}
         title={localizedText(featuredSeries.title, locale)}
         videoLabel={dictionary.heroVideoLabel}
       />
