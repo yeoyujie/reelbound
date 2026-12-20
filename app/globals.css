@@ -1046,8 +1046,14 @@ html:has(.search-dialog[open]) {
 .series-artwork-frame:has(> img)::before {
   position: absolute;
   z-index: 1;
-  inset: 55% 0 0;
-  background: linear-gradient(to top, rgb(9 10 14 / 62%), transparent);
+  inset: 50% 0 0;
+  /* Dense at the very bottom so the episode count holds over poster title art. */
+  background: linear-gradient(
+    to top,
+    rgb(9 10 14 / 82%) 0%,
+    rgb(9 10 14 / 50%) 28%,
+    transparent 100%
+  );
   content: "";
   pointer-events: none;
 }
@@ -1096,8 +1102,9 @@ html:has(.search-dialog[open]) {
   z-index: 2;
   bottom: 16px;
   left: 16px;
-  color: rgb(255 255 255 / 90%);
+  color: rgb(255 255 255 / 94%);
   font-size: 11px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: 0.08em;
