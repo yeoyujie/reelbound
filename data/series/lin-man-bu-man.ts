@@ -23,5 +23,6 @@ export const HowToBeYourOwnLittleSister: Series = {
     { title: { en: "The Scheme", zh: "阴谋" }, videoId: "7706938246525160731" },
     { videoId: "7711274404788866358" },
     { videoId: "7717978454339161398" },
+    { label: { en: "Finale", zh: "结局" }, videoId: "7719136347805535503" },
   ],
 };

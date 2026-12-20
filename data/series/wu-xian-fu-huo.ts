@@ -512,5 +512,40 @@ export const InfiniteRevival: Series = {
       },
       videoId: "7719452485366091044",
     },
+    {
+      description: {
+        en: "After I become an employee of the anomaly world, a gifted anomaly girl turns up at my door.",
+        zh: "成为诡异世界员工后，天才诡异少女上门。",
+      },
+      videoId: "7719824295622364443",
+    },
+    {
+      description: {
+        en: "Why does the border dungeon keep powering me up in new ways?",
+        zh: "为什么边界副本会让我变着花样增强？",
+      },
+      videoId: "7720194694134762792",
+    },
+    {
+      description: {
+        en: "Sister Yin gets her body back! I return to the underworld to report for duty.",
+        zh: "殷姐恢复肉身！我回地府述职。",
+      },
+      videoId: "7720565731405925647",
+    },
+    {
+      description: {
+        en: "Promoted to mid-rank underworld officer, I help the gifted anomaly girl unlock her potential!",
+        zh: "提升至中阶鬼差，帮天才诡异少女激出潜能！",
+      },
+      videoId: "7720936816408382730",
+    },
+    {
+      description: {
+        en: "Singled out at the ghost-story company, I make a bet with an anomaly and enter a dungeon!",
+        zh: "怪谈公司上班被针对，和诡异立赌约、下副本！",
+      },
+      videoId: "7721308047812906294",
+    },
   ],
 };
