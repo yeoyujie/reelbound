@@ -24,6 +24,7 @@ import { TheLongLifeInitiative } from "./series/mi-shou-ji-hua";
 import { Millie } from "./series/zhao-di";
 import { InfiniteRevival } from "./series/wu-xian-fu-huo";
 import { Blightslayers } from "./series/shi-mie-zhe";
+import { TheApocalypseIsAGame } from "./series/gou-dao-zhong-ren";
 
 /**
  * Ordered series catalogue. Move entries here to change their homepage order.
@@ -45,6 +46,7 @@ export const seriesCatalog: Series[] = [
   HowToBeYourOwnLittleSister,
   TheLongLifeInitiative,
   ANameOfHerOwn,
+  TheApocalypseIsAGame,
   BackAt100KilosIDebutAsTheCenter,
 ];
 
