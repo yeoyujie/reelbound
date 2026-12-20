@@ -45,6 +45,15 @@ export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
             {series.thumbnail && <span className="series-artwork-count">{episodeCount}</span>}
           </div>
           <div className="series-card-details">
+            {series.thumbnail && (
+              <Image
+                className="series-card-details-tint"
+                src={series.thumbnail}
+                alt=""
+                fill
+                sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 460px"
+              />
+            )}
             <span className="series-card-play">
               <span className="series-card-play-icon">
                 <svg viewBox="0 0 16 16">

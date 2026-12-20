@@ -28,6 +28,7 @@
   --scrollbar-thumb: #b1b3ba;
   --scrollbar-thumb-hover: #858b98;
   --shadow-color: rgb(26 30 40 / 8%);
+  --panel-wash: #f4f2ee;
   --player-background: #090a0e;
   --content-width: 1760px;
   --content-gutter: 48px;
@@ -67,6 +68,7 @@
   --scrollbar-thumb: #545967;
   --scrollbar-thumb-hover: #818797;
   --shadow-color: rgb(0 0 0 / 25%);
+  --panel-wash: #1b1e26;
   --player-background: #090a0e;
 }
 
@@ -98,6 +100,7 @@
     --scrollbar-thumb: #545967;
     --scrollbar-thumb-hover: #818797;
     --shadow-color: rgb(0 0 0 / 25%);
+  --panel-wash: #1b1e26;
     --player-background: #090a0e;
   }
 }
@@ -1120,8 +1123,10 @@ html:has(.search-dialog[open]) {
   display: grid;
   gap: 4px;
   padding: 14px 16px 18px;
+  overflow: hidden;
+  isolation: isolate;
   border-radius: 0 0 9px 9px;
-  background: var(--surface);
+  background: var(--panel-wash);
   box-shadow: 0 28px 44px -18px rgb(0 0 0 / 55%);
   opacity: 0;
   visibility: hidden;
@@ -1129,6 +1134,19 @@ html:has(.search-dialog[open]) {
     opacity 160ms ease,
     transform 160ms ease,
     visibility 0s linear 160ms;
+}
+
+/* The panel takes its poster's hue: a blurred, mirrored copy of the artwork is
+   blended in colour mode, so it lends hue and saturation while the theme's
+   panel colour keeps the lightness, and with it the text contrast. */
+.series-card-details-tint {
+  z-index: -1;
+  object-fit: cover;
+  object-position: bottom;
+  filter: blur(24px) saturate(1.8);
+  mix-blend-mode: color;
+  opacity: 0.75;
+  transform: scale(1.4, -1.4);
 }
 
 .series-card-play {
@@ -1268,6 +1286,12 @@ html:has(.search-dialog[open]) {
   .series-grid:has(.series-card:hover) .series-card:not(:hover) .series-artwork-frame,
   .series-grid:has(.series-card:focus-visible) .series-card:not(:focus-visible) .series-artwork-frame {
     filter: brightness(0.45) saturate(0.7);
+    transition-delay: 220ms;
+  }
+
+  .series-grid:has(.series-card:hover) .series-card:not(:hover) .series-card-copy,
+  .series-grid:has(.series-card:focus-visible) .series-card:not(:focus-visible) .series-card-copy {
+    opacity: 0.45;
     transition-delay: 220ms;
   }
 }
