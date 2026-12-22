@@ -25,6 +25,7 @@ import { Millie } from "./series/zhao-di";
 import { InfiniteRevival } from "./series/wu-xian-fu-huo";
 import { Blightslayers } from "./series/shi-mie-zhe";
 import { TheApocalypseIsAGame } from "./series/gou-dao-zhong-ren";
+import { RentedRoomSuperstar } from "./series/chu-zu-wu-li-de-ding-liu";
 
 /**
  * Ordered series catalogue. Move entries here to change their homepage order.
@@ -43,6 +44,7 @@ export const seriesCatalog: Series[] = [
   ANameOfHerOwn,
   Millie,
   TheApocalypseIsAGame,
+  RentedRoomSuperstar,
   TheLongLifeInitiative,
   FileZero,
   HowToBeYourOwnLittleSister,
