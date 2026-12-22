@@ -40,13 +40,13 @@ export const seriesCatalog: Series[] = [
   CrisisRules,
   InfiniteRevival,
   DoomsdayMountainLodge,
-  FileZero,
-  Millie,
-  ArenaEarth,
-  HowToBeYourOwnLittleSister,
-  TheLongLifeInitiative,
   ANameOfHerOwn,
+  Millie,
   TheApocalypseIsAGame,
+  TheLongLifeInitiative,
+  FileZero,
+  HowToBeYourOwnLittleSister,
+  ArenaEarth,
   BackAt100KilosIDebutAsTheCenter,
 ];
 
