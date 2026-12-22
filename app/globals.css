@@ -1046,21 +1046,6 @@ html:has(.search-dialog[open]) {
   object-fit: cover;
 }
 
-.series-artwork-frame:has(> img)::before {
-  position: absolute;
-  z-index: 1;
-  inset: 50% 0 0;
-  /* Dense at the very bottom so the episode count holds over poster title art. */
-  background: linear-gradient(
-    to top,
-    rgb(9 10 14 / 82%) 0%,
-    rgb(9 10 14 / 50%) 28%,
-    transparent 100%
-  );
-  content: "";
-  pointer-events: none;
-}
-
 .series-artwork-fallback {
   display: flex;
   height: 100%;
@@ -1098,20 +1083,6 @@ html:has(.search-dialog[open]) {
   font-weight: 500;
   letter-spacing: -0.06em;
   line-height: 1.15;
-}
-
-.series-artwork-count {
-  position: absolute;
-  z-index: 2;
-  bottom: 16px;
-  left: 16px;
-  color: rgb(255 255 255 / 94%);
-  font-size: 11px;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* Hidden until hover or focus; overlays the row below instead of reflowing it. */
@@ -1183,6 +1154,13 @@ html:has(.search-dialog[open]) {
   line-height: 1.35;
 }
 
+.series-card-facts {
+  color: var(--foreground);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+}
+
 .series-card-tags {
   color: var(--muted);
   font-size: 11px;
@@ -1216,6 +1194,7 @@ html:has(.search-dialog[open]) {
   line-height: 1.4;
 }
 
+.series-card-copy .series-card-facts,
 .series-card-copy .series-card-tags {
   margin: 3px 0 0;
 }
@@ -3926,12 +3905,6 @@ textarea.feedback-input {
   .series-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 14px;
-  }
-
-  .series-artwork-count {
-    bottom: 12px;
-    left: 12px;
-    font-size: 10px;
   }
 
   .section-heading {

@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import type { Series } from "@/data/series";
 import { TheAgeOfNewSpecies } from "../data/series/gui-xu.ts";
 import { TheLaidOffGirl } from "../data/series/bei-cai-diao-de-nv-hai.ts";
-import { countEpisodes } from "./series-facts.ts";
+import { countEpisodes, seriesFacts } from "./series-facts.ts";
 
 function series(episodes: Series["episodes"]): Series {
   return {
@@ -36,5 +36,17 @@ describe("countEpisodes", () => {
 
   it("falls back to the number of videos when there are no regular episodes", () => {
     assert.equal(countEpisodes(series([{ videoId: "1", kind: "compilation" }])), 1);
+  });
+});
+
+describe("seriesFacts", () => {
+  it("names the seasons only when there are several", () => {
+    assert.equal(seriesFacts(TheAgeOfNewSpecies, "en"), "2\u00a0seasons · 26\u00a0episodes");
+    assert.equal(seriesFacts(TheAgeOfNewSpecies, "zh-CN"), "2\u00a0季 · 26\u00a0集");
+    assert.equal(seriesFacts(series([{ videoId: "1" }, { videoId: "2" }]), "en"), "2\u00a0episodes");
+  });
+
+  it("uses the singular for one episode", () => {
+    assert.equal(seriesFacts(series([{ videoId: "1" }]), "en"), "1\u00a0episode");
   });
 });

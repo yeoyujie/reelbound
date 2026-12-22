@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Series } from "@/data/series";
 import { getEntryEpisode } from "@/lib/episodes";
 import { localizedText, tagList, type Dictionary, type Locale } from "@/lib/i18n";
-import { countEpisodes } from "@/lib/series-facts";
+import { seriesFacts } from "@/lib/series-facts";
 
 type SeriesCardProps = {
   series: Series;
@@ -16,7 +16,7 @@ export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
   const title = localizedText(series.title, locale);
   const description = localizedText(series.description, locale);
   const tags = tagList(series.tags, locale);
-  const episodeCount = `${countEpisodes(series)}\u00a0${dictionary.episodes}`;
+  const facts = seriesFacts(series, locale);
 
   if (!firstEpisode) return null;
 
@@ -24,7 +24,7 @@ export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
     <Link
       className="series-card"
       href={`/${locale}/series/${series.slug}/episode/${firstEpisode.slug}`}
-      aria-label={`${dictionary.watchSeries}: ${title}`}
+      aria-label={`${dictionary.watchSeries}: ${title}, ${facts}`}
     >
       <div className="series-card-surface">
         <div className="series-artwork" aria-hidden="true">
@@ -40,10 +40,9 @@ export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
               <div className="series-artwork-fallback">
                 <span className="artwork-kicker">{dictionary.seriesLabel}</span>
                 <span className="artwork-title">{title}</span>
-                <span className="artwork-count">{episodeCount}</span>
+                <span className="artwork-count">{facts}</span>
               </div>
             )}
-            {series.thumbnail && <span className="series-artwork-count">{episodeCount}</span>}
           </div>
           <div className="series-card-details">
             {series.thumbnail && (
@@ -64,12 +63,14 @@ export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
               {dictionary.watchSeries}
             </span>
             <strong className="series-card-details-title">{title}</strong>
+            <span className="series-card-facts">{facts}</span>
             {tags.length > 0 && <span className="series-card-tags">{tags.join(" · ")}</span>}
             <span className="series-card-synopsis">{description}</span>
           </div>
         </div>
         <div className="series-card-copy">
           <h3>{title}</h3>
+          <p className="series-card-facts">{facts}</p>
           {tags.length > 0 && <p className="series-card-tags">{tags.join(" · ")}</p>}
         </div>
       </div>
