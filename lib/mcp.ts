@@ -42,7 +42,7 @@ const seriesSummary = z.object({
   title: localizedText,
   description: localizedText,
   tags: z.array(localizedText),
-  episodeCount: z.number().int(),
+  episodeCount: z.number().int().describe("Regular episodes, without specials or compilations."),
   url: z.url().describe("Watch page for the series' first episode."),
 });
 

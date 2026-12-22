@@ -2,6 +2,7 @@ import { seriesCatalog, type Series } from "@/data/series";
 import { episodeLabel, getEntryEpisode, resolveEpisodes } from "@/lib/episodes";
 import { tagLabels } from "@/lib/i18n";
 import type { SearchIndex, SearchIndexEpisode, SearchIndexSeries } from "@/lib/search";
+import { countEpisodes } from "@/lib/series-facts";
 
 function indexEpisodes(series: Series): SearchIndexEpisode[] {
   return resolveEpisodes(series).map((item) => ({
@@ -35,7 +36,7 @@ export function buildSearchIndex(): SearchIndex {
           description: series.description,
           tags: (series.tags ?? []).map((tag) => tagLabels[tag]),
           thumbnail: series.thumbnail,
-          episodeCount: series.episodes.length,
+          episodeCount: countEpisodes(series),
           entryEpisode: entry.slug,
           episodes: indexEpisodes(series),
         },

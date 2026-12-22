@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Series } from "@/data/series";
 import { getEntryEpisode } from "@/lib/episodes";
 import { localizedText, tagList, type Dictionary, type Locale } from "@/lib/i18n";
+import { countEpisodes } from "@/lib/series-facts";
 
 type SeriesCardProps = {
   series: Series;
@@ -15,7 +16,7 @@ export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
   const title = localizedText(series.title, locale);
   const description = localizedText(series.description, locale);
   const tags = tagList(series.tags, locale);
-  const episodeCount = `${series.episodes.length}\u00a0${dictionary.episodes}`;
+  const episodeCount = `${countEpisodes(series)}\u00a0${dictionary.episodes}`;
 
   if (!firstEpisode) return null;
 
