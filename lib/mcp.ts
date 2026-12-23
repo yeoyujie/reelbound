@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import { buildSearchIndex } from "@/lib/search-index";
 import { siteUrl } from "@/lib/site-url";
 import {
+  MAX_QUERY_LENGTH,
   parseEpisodeReference,
   searchCatalog,
   type SearchIndexEpisode,
@@ -56,6 +57,9 @@ const langInput = z
 const seriesSlugInput = z
   .enum(index.series.map((series) => series.slug))
   .describe("Series slug, as returned by list_series or search_catalog.");
+
+// Real references, such as "season 2 episode 12", are far shorter than this.
+const MAX_EPISODE_INPUT_LENGTH = 50;
 
 const readOnly = { readOnlyHint: true, openWorldHint: false };
 
@@ -120,6 +124,8 @@ function createCatalogServer() {
   const server = new McpServer(
     { name: "reelbound", title: "Reelbound", version },
     {
+      // The catalogue is static, so there are no list changes for clients to hold a stream open for.
+      capabilities: { tools: { listChanged: false } },
       instructions:
         "Reelbound is a small, curated catalogue of AI-generated short-drama series, each " +
         "a sequence of episodes. Use these tools to recommend series, answer questions " +
@@ -151,7 +157,7 @@ function createCatalogServer() {
         "Search series and episodes by title, tag or description, in English or Chinese. " +
         'Understands episode references such as "nova 12" or "第3集".',
       inputSchema: z.object({
-        query: z.string().trim().min(1),
+        query: z.string().trim().min(1).max(MAX_QUERY_LENGTH),
         lang: langInput,
         limit: z.number().int().min(1).max(25).default(8).describe("Maximum episode results."),
       }),
@@ -215,6 +221,7 @@ function createCatalogServer() {
         episode: z
           .string()
           .min(1)
+          .max(MAX_EPISODE_INPUT_LENGTH)
           .describe('Episode URL segment such as "4", "s2-e1" or "special-1", or a number like "ep 4".'),
         lang: langInput,
       }),
