@@ -1219,11 +1219,28 @@ html:has(.search-dialog[open]) {
   margin: 3px 0 0;
 }
 
+/* Touch screens never open the hover panel, so its synopsis becomes a short hook here. */
+.series-card-hook {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
 .series-card:active .series-artwork-frame {
   filter: brightness(0.88);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .series-card-hook {
+    display: none;
+  }
+
   /* A short intent delay so sweeping across the shelf doesn't pop every card open. */
   .series-card:hover,
   .series-card:focus-visible {

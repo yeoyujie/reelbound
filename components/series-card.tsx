@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Series } from "@/data/series";
 import { getEntryEpisode } from "@/lib/episodes";
-import { localizedText, tagList, type Dictionary, type Locale } from "@/lib/i18n";
+import { firstSentence, localizedText, tagList, type Dictionary, type Locale } from "@/lib/i18n";
 import { seriesFacts, type SeriesBadge } from "@/lib/series-facts";
 
 type SeriesCardProps = {
@@ -88,6 +88,7 @@ export function SeriesCard({ series, badge, locale, dictionary }: SeriesCardProp
           <h3>{title}</h3>
           <p className="series-card-facts">{facts}</p>
           {tags.length > 0 && <p className="series-card-tags">{tags.join(" · ")}</p>}
+          <p className="series-card-hook">{firstSentence(description)}</p>
         </div>
       </div>
     </Link>
