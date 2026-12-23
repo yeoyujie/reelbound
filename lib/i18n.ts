@@ -188,7 +188,7 @@ export const dictionaries = {
     feedbackSuggestion: "Series name or Douyin link",
     feedbackOptional: "Optional",
     feedbackPublicNote:
-      "Feedback is posted publicly on GitHub, so please leave out personal details.",
+      "Feedback is posted publicly on GitHub with your browser details, so please leave out personal details.",
     feedbackSend: "Send feedback",
     feedbackSending: "Sending…",
     feedbackSentTitle: "Thanks, it's in.",
@@ -345,7 +345,7 @@ export const dictionaries = {
     feedbackMinimum: "至少 {min} 个字",
     feedbackSuggestion: "剧名或抖音链接",
     feedbackOptional: "选填",
-    feedbackPublicNote: "反馈会公开发布在 GitHub 上，请不要填写个人信息。",
+    feedbackPublicNote: "反馈会连同你的浏览器信息公开发布在 GitHub 上，请不要填写个人信息。",
     feedbackSend: "提交反馈",
     feedbackSending: "正在提交…",
     feedbackSentTitle: "收到了，谢谢！",

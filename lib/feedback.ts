@@ -15,6 +15,13 @@ export const suggestionMaxLength = 200;
 /** Humans take longer than this to pick a type and write ten characters. */
 export const minimumFillMs = 3000;
 
+/** Starts every feedback issue's title, and is how the cap below counts them. */
+export const issueTitlePrefix = "[Feedback]";
+
+/** At most this many feedback issues, from everyone together, per rolling window. */
+export const issueCap = 20;
+export const issueWindowMs = 60 * 60 * 1000;
+
 const typeLabels: Record<FeedbackType, string> = {
   bug: "bug",
   feature: "enhancement",
@@ -104,7 +111,7 @@ export function buildFeedbackIssue({
   ].filter(Boolean);
 
   return {
-    title: `[Feedback] ${summary}`,
+    title: `${issueTitlePrefix} ${summary}`,
     body: sections.join("\n\n"),
     labels: ["feedback", typeLabels[submission.type]],
   };
@@ -122,4 +129,13 @@ function codeBlock(text: string) {
 
 function escapeMarkdown(text: string) {
   return text.replace(/[\\`*_[\]<>@#]/g, "\\$&");
+}
+
+/**
+ * The global cap behind the bot checks, which only see values the sender chose.
+ * An issue leaves the count once it is a full window old.
+ */
+export function isIssueCapReached(createdAt: readonly Date[], now: Date) {
+  const windowStart = now.getTime() - issueWindowMs;
+  return createdAt.filter((created) => created.getTime() > windowStart).length >= issueCap;
 }
