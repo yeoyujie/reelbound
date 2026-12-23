@@ -1,4 +1,5 @@
 import { AssistantDemo } from "@/components/assistant-demo";
+import { ContinueWatching } from "@/components/continue-watching";
 import { HomeHero } from "@/components/home-hero";
 import { SeriesCard } from "@/components/series-card";
 import { seriesCatalog } from "@/data/series";
@@ -57,6 +58,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         title={localizedText(featuredSeries.title, locale)}
         videoLabel={dictionary.heroVideoLabel}
       />
+
+      <ContinueWatching locale={locale} />
 
       <section className="series-section" id="series" aria-labelledby="series-heading">
         <div className="section-heading">

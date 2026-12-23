@@ -9,6 +9,7 @@ import {
 import { EpisodeNavigation } from "@/components/episode-navigation";
 import { EpisodeShare } from "@/components/episode-share";
 import { EpisodePlayerSourceSync } from "@/components/episode-player-provider";
+import { WatchProgressRecorder } from "@/components/watch-progress-recorder";
 import {
   episodeLabel,
   episodeRouteParams,
@@ -105,6 +106,14 @@ export default async function EpisodePage({ params }: EpisodeRouteProps) {
       <EpisodePlayerSourceSync
         source={videoSource}
         title={`${seriesTitle} — ${title}`}
+      />
+      <WatchProgressRecorder
+        series={series.slug}
+        episode={current.slug}
+        label={{
+          en: episodeLabel(series, current, "en"),
+          zh: episodeLabel(series, current, "zh-CN"),
+        }}
       />
       <div className="episode-details">
         <div className="episode-heading">

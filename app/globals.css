@@ -959,6 +959,228 @@ html:has(.search-dialog[open]) {
   color: var(--foreground);
 }
 
+.continue-section,
+.continue-placeholder[data-reserved] {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - var(--content-gutter)), var(--content-width));
+  /* Fixed, so the space held before hydration matches the row exactly. */
+  height: 164px;
+  margin-inline: auto;
+  padding-top: 28px;
+}
+
+.continue-heading {
+  display: flex;
+  height: 28px;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.continue-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 520;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.continue-heading p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.continue-heading button {
+  min-height: 28px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 560;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.continue-heading button:hover {
+  background: var(--episode-hover);
+  color: var(--foreground);
+}
+
+.continue-heading button:active {
+  background: var(--episode-current);
+}
+
+.continue-heading button:focus-visible,
+.continue-item:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.continue-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.continue-item {
+  display: flex;
+  height: 94px;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px 7px 7px;
+  border-radius: 9px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.continue-item:active {
+  background: var(--episode-current);
+}
+
+.continue-artwork {
+  position: relative;
+  display: grid;
+  width: 64px;
+  height: 80px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--artwork-background);
+  color: var(--artwork-foreground);
+  font-size: 24px;
+}
+
+.continue-artwork img {
+  object-fit: cover;
+}
+
+.continue-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.continue-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.continue-episode {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.continue-play {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: var(--muted);
+  transition: fill 160ms ease, transform 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .continue-item:hover {
+    background: var(--episode-current);
+  }
+
+  .continue-item:hover .continue-play {
+    fill: var(--foreground);
+    transform: translateX(2px);
+  }
+}
+
+/* Below four columns the row becomes a shelf that scrolls sideways, with the
+   next item peeking in. */
+@media (max-width: 1000px) {
+  .continue-list {
+    grid-auto-columns: min(300px, 78%);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 12px;
+    /* Room for focus rings, which the scroll container would clip. */
+    margin: -5px calc(var(--content-gutter) / -2);
+    padding: 5px calc(var(--content-gutter) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: calc(var(--content-gutter) / 2);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .continue-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .continue-list li {
+    scroll-snap-align: start;
+  }
+
+  /* A lone item has nothing to scroll to, so it takes the full width. */
+  .continue-list:has(> li:only-child) {
+    grid-auto-columns: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .continue-section,
+  .continue-placeholder[data-reserved] {
+    height: 158px;
+    padding-top: 22px;
+  }
+
+  .continue-heading {
+    height: 32px;
+    margin-bottom: 10px;
+  }
+
+  /* No room beside the heading, and half a sentence says nothing. */
+  .continue-heading p {
+    display: none;
+  }
+
+  .continue-heading button {
+    min-height: 32px;
+    margin-right: -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continue-play {
+    transition: none;
+  }
+
+  .continue-item:hover .continue-play {
+    transform: none;
+  }
+}
+
 .series-section {
   position: relative;
   z-index: 1;
