@@ -12,7 +12,9 @@ import {
   localizedText,
   type Locale,
 } from "@/lib/i18n";
+import { seriesBadge } from "@/lib/series-facts";
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -22,11 +24,21 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return { alternates: localeAlternates(lang, "") };
 }
 
+/** Refreshed hourly, so "New episode" expires without a redeploy. */
+async function getSeriesBadges() {
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
+  return new Map(seriesCatalog.map((series) => [series.slug, seriesBadge(series, now)]));
+}
+
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const locale: Locale = lang;
   const dictionary = getDictionary(locale);
+  const badges = await getSeriesBadges();
   const featuredSeries = seriesCatalog[0];
   const featuredEpisode = featuredSeries && getEntryEpisode(featuredSeries);
 
@@ -63,6 +75,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <SeriesCard
                 key={series.slug}
                 series={series}
+                badge={badges.get(series.slug)}
                 locale={locale}
                 dictionary={dictionary}
               />

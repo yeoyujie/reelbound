@@ -86,6 +86,10 @@ export type Series = {
   description: LocalizedText;
   tags?: SeriesTag[];
   thumbnail?: string;
+  /** The whole story has ended, by the creator's own word; a season finale isn't enough. */
+  complete?: true;
+  /** The last season to finish, by the creator's own word. Ignored once a newer one starts. */
+  completeSeason?: number;
   /** Optional season titles; seasons themselves come from episode.season. */
   seasons?: Season[];
   episodes: Episode[];

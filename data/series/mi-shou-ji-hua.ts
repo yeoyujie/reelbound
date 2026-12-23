@@ -9,6 +9,7 @@ export const TheLongLifeInitiative: Series = {
     en: "In a future world, an elite squad battles mutant monsters for Mishou essence — a glowing blue fluid from their brains that can be refined to extend life. High command and the underground black market both want it, two squad members have vanished, and no one knows whether the monsters are a natural disaster or man-made.",
     zh: "未来世界，一支精英战队与变异怪兽交战。怪兽脑中的蓝色发光原液“弥寿质”可以提炼成延年益寿之物，联合部署高层与地下黑党都在觊觎。二号与四号早已消失，档案被封存——这一切究竟是天灾，还是人为？",
   },
+  completeSeason: 1,
   episodes: [
     {
       description: {

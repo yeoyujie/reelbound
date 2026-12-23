@@ -3,20 +3,31 @@ import Link from "next/link";
 import type { Series } from "@/data/series";
 import { getEntryEpisode } from "@/lib/episodes";
 import { localizedText, tagList, type Dictionary, type Locale } from "@/lib/i18n";
-import { seriesFacts } from "@/lib/series-facts";
+import { seriesFacts, type SeriesBadge } from "@/lib/series-facts";
 
 type SeriesCardProps = {
   series: Series;
+  badge?: SeriesBadge;
   locale: Locale;
   dictionary: Dictionary;
 };
 
-export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
+export function SeriesCard({ series, badge, locale, dictionary }: SeriesCardProps) {
   const firstEpisode = getEntryEpisode(series);
   const title = localizedText(series.title, locale);
   const description = localizedText(series.description, locale);
   const tags = tagList(series.tags, locale);
   const facts = seriesFacts(series, locale);
+  const badgeLabel =
+    badge &&
+    {
+      "new-episode": dictionary.badgeNewEpisode,
+      complete: dictionary.badgeComplete,
+      "season-complete": dictionary.badgeSeasonComplete.replace(
+        "{season}",
+        String(series.completeSeason),
+      ),
+    }[badge];
 
   if (!firstEpisode) return null;
 
@@ -24,7 +35,7 @@ export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
     <Link
       className="series-card"
       href={`/${locale}/series/${series.slug}/episode/${firstEpisode.slug}`}
-      aria-label={`${dictionary.watchSeries}: ${title}, ${facts}`}
+      aria-label={`${dictionary.watchSeries}: ${[title, badgeLabel, facts].filter(Boolean).join(", ")}`}
     >
       <div className="series-card-surface">
         <div className="series-artwork" aria-hidden="true">
@@ -42,6 +53,11 @@ export function SeriesCard({ series, locale, dictionary }: SeriesCardProps) {
                 <span className="artwork-title">{title}</span>
                 <span className="artwork-count">{facts}</span>
               </div>
+            )}
+            {badgeLabel && (
+              <span className="series-card-badge" data-badge={badge}>
+                {badgeLabel}
+              </span>
             )}
           </div>
           <div className="series-card-details">

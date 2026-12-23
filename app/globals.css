@@ -1154,6 +1154,26 @@ html:has(.search-dialog[open]) {
   line-height: 1.35;
 }
 
+/* Same colours in both themes, because it sits on artwork rather than the page.
+   Bottom corner, since most posters carry their title art at the top. */
+.series-card-badge {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #f4f2ee;
+  color: #13151b;
+  font-size: 12px;
+  font-weight: 640;
+  line-height: 1.25;
+}
+
+.series-card-badge[data-badge="new-episode"] {
+  background: #e7b673;
+}
+
 .series-card-facts {
   color: var(--foreground);
   font-size: 12px;

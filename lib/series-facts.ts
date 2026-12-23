@@ -28,3 +28,29 @@ export function seriesFacts(series: Series, locale: Locale) {
 
   return facts.filter(Boolean).join(" · ");
 }
+
+export type SeriesBadge = "new-episode" | "complete" | "season-complete";
+
+const NEW_EPISODE_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** Douyin video IDs open with their upload time: Unix seconds in the top 32 bits. */
+function uploadedAt(videoId: string) {
+  return Number(BigInt(videoId) >> BigInt(32)) * 1000;
+}
+
+/**
+ * The one badge a poster may carry. A new episode wins because it expires;
+ * compilations never count as new, since they only re-cut earlier episodes.
+ */
+export function seriesBadge(series: Series, now: number): SeriesBadge | undefined {
+  const hasNewEpisode = series.episodes.some(
+    (episode) =>
+      episode.kind !== "compilation" && now - uploadedAt(episode.videoId) < NEW_EPISODE_MS,
+  );
+
+  if (hasNewEpisode) return "new-episode";
+  if (series.complete) return "complete";
+
+  const latestSeason = Math.max(...series.episodes.map((episode) => episode.season ?? 1));
+  return series.completeSeason === latestSeason ? "season-complete" : undefined;
+}

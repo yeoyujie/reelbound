@@ -9,6 +9,7 @@ export const Nova: Series = {
     en: "She made her best friend a world-class idol, only to be betrayed and lose everything. Reborn in a remote village in southwest China, she must rebuild her future and reclaim the stage that was stolen from her.",
     zh: "她曾亲手把闺蜜捧成世一偶像，却被闺蜜夺走一切。重生在西南山村后，她从零开始重建人生，夺回被偷走的舞台。",
   },
+  completeSeason: 1,
   episodes: [
     { videoId: "7674963638461095161" },
     { title: { en: "Escape", zh: "逃离" }, videoId: "7676436200807195514" },

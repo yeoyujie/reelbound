@@ -9,6 +9,7 @@ export const OvernightStar: Series = {
     en: "The stories of show business you never got to hear. An anonymous account starts digging up, one by one, everything award-winning actress Xu Zhao did before she was famous.",
     zh: "演艺圈你不知道的故事这里都有。影后许昭被匿名账号逐条翻出成名前的旧事。",
   },
+  completeSeason: 1,
   episodes: [
     { videoId: "7685335975446492330" },
     { title: { en: "Nirvana", zh: "涅槃" }, videoId: "7688318972261972068" },

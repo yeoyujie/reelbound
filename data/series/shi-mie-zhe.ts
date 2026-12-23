@@ -9,6 +9,7 @@ export const Blightslayers: Series = {
     en: "In 2026, rifts called Blight Rifts begin tearing open across the world, and creatures known as Blightspawn pour out of them. They don't occupy or negotiate; they only devour. A rare few survive the blight entering their bodies and gain the power to transform. They are the Blightslayers, the only ones who can kill high-tier Blightspawn. Season 1 tells Grandma's story from her younger days.",
     zh: "2026年起，世界各地的空间开始出现“蚀裂”，被称为“蚀种”的生物从裂缝中倾巢而出。它们不占领、不沟通、不谈判，只吞噬。极少数人被蚀能侵入身体却没有被吞噬，反而获得了变身的能力，他们被称为“蚀灭者”，是这个世界上唯一能杀死高阶蚀种的存在。第一季讲述奶奶年轻时候的故事。",
   },
+  completeSeason: 1,
   episodes: [
     { videoId: "7692055599672003883" },
     {

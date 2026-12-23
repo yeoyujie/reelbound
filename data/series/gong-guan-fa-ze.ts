@@ -9,6 +9,7 @@ export const CrisisRules: Series = {
     en: "A whitewashing game in the world of public relations, where every truth has a price and what you see is never the whole story. From episode 8, the Siam arc brings in new characters.",
     zh: "公关世界里的一场粉饰游戏：所有的真话都有价格，你看见的不一定是全部。第8集起，暹罗篇正式开始，新人物出场。",
   },
+  completeSeason: 1,
   episodes: [
     {
       title: { en: "Top Star", zh: "顶流" },
