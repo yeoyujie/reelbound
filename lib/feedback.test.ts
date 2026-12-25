@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildFeedbackIssue, parseFeedback, type FeedbackSubmission } from "./feedback.ts";
+import {
+  buildFeedbackIssue,
+  isIssueCapReached,
+  parseFeedback,
+  type FeedbackSubmission,
+} from "./feedback.ts";
 
 function form(fields: Record<string, string>) {
   const data = new FormData();
@@ -89,5 +94,29 @@ describe("buildFeedbackIssue", () => {
     assert.ok(issue.body.includes("[NOVA · Episode 4](https://example.com/zh-CN/series/nova/episode/4)"));
     assert.ok(issue.body.includes("**Locale:** zh-CN"));
     assert.ok(issue.body.includes("`Mozilla/5.0`"));
+  });
+});
+
+describe("isIssueCapReached", () => {
+  const now = new Date("2026-12-23T12:00:00Z");
+  const minutesAgo = (minutes: number) => new Date(now.getTime() - minutes * 60_000);
+  const issues = (count: number, minutes: number) => Array.from({ length: count }, () => minutesAgo(minutes));
+
+  it("allows another issue while the last hour holds fewer than 20", () => {
+    assert.equal(isIssueCapReached(issues(19, 5), now), false);
+  });
+
+  it("refuses once 20 issues were opened within the hour", () => {
+    assert.equal(isIssueCapReached(issues(20, 5), now), true);
+  });
+
+  it("ignores issues opened more than an hour ago", () => {
+    assert.equal(isIssueCapReached([...issues(19, 5), ...issues(5, 61)], now), false);
+  });
+
+  it("drops an issue from the count the moment it is an hour old", () => {
+    assert.equal(isIssueCapReached([...issues(19, 5), ...issues(1, 60)], now), false);
+    const justInside = new Date(minutesAgo(60).getTime() + 1);
+    assert.equal(isIssueCapReached([...issues(19, 5), justInside], now), true);
   });
 });

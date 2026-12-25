@@ -9,6 +9,7 @@ export const TheLongLifeInitiative: Series = {
     en: "In a future world, an elite squad battles mutant monsters for Mishou essence — a glowing blue fluid from their brains that can be refined to extend life. High command and the underground black market both want it, two squad members have vanished, and no one knows whether the monsters are a natural disaster or man-made.",
     zh: "未来世界，一支精英战队与变异怪兽交战。怪兽脑中的蓝色发光原液“弥寿质”可以提炼成延年益寿之物，联合部署高层与地下黑党都在觊觎。二号与四号早已消失，档案被封存——这一切究竟是天灾，还是人为？",
   },
+  completeSeason: 1,
   episodes: [
     {
       description: {
@@ -78,6 +79,29 @@ export const TheLongLifeInitiative: Series = {
         zh: "第九集完整版：五号为了救他心爱的女人，燃烧精血强行开启杨戬神格。",
       },
       videoId: "7702648178377608482",
+    },
+    { videoId: "7708037574299749647" },
+    { videoId: "7710705625570807090" },
+    {
+      description: { en: "The season 1 finale.", zh: "第一季最终章。" },
+      videoId: "7713498801616588086",
+    },
+    {
+      kind: "special",
+      title: { en: "Characters", zh: "人物篇" },
+      description: {
+        en: "An introduction to the main characters.",
+        zh: "主角人物介绍篇。",
+      },
+      videoId: "7716769953289899283",
+    },
+    {
+      kind: "compilation",
+      description: {
+        en: "Season 1 as one 80-minute Chinese-style sci-fi film, made by one person over 1,800 hours.",
+        zh: "1人，历经1800小时制作的80分钟国风科幻大电影。",
+      },
+      videoId: "7716989229078809910",
     },
   ],
 };

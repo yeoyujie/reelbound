@@ -9,6 +9,7 @@ export const HowToBeYourOwnLittleSister: Series = {
     en: "Lin Man wakes up as a woman—and heads straight back to work as his own little sister. Same job, new face: now he has to pull off the strangest sibling double life in the office.",
     zh: "一觉醒来，林满变成了女生；为了照常上班，他只好顶着“妹妹”的身份回到公司，替自己上班。工位还是熟悉的，身份却彻底换了——这场冒名顶替，稍不留神就要露馅。",
   },
+  complete: true,
   episodes: [
     { title: { en: "Don't Call Me Little Sister", zh: "莫喊我小满妹妹" }, videoId: "7682379053864717577" },
     { title: { en: "First Day: Learning to Be My Own Little Sister", zh: "上班第一天，先学会当自己妹妹" }, videoId: "7683848455286033707" },
@@ -21,5 +22,8 @@ export const HowToBeYourOwnLittleSister: Series = {
     { title: { en: "Something Beautiful", zh: "美好" }, videoId: "7703522155195108646" },
     { title: { en: "Conflict", zh: "矛盾" }, videoId: "7704620794789268774" },
     { title: { en: "The Scheme", zh: "阴谋" }, videoId: "7706938246525160731" },
+    { videoId: "7711274404788866358" },
+    { videoId: "7717978454339161398" },
+    { label: { en: "Finale", zh: "结局" }, videoId: "7719136347805535503" },
   ],
 };

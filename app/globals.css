@@ -2,31 +2,33 @@
 
 :root {
   color-scheme: light;
-  --background: #f5f4f2;
-  --surface: #ecebed;
-  --foreground: #222631;
-  --muted: #606671;
-  --line: #d9dade;
-  --accent-primary: #526ca6;
-  --accent-secondary: #925b2d;
-  --accent-tertiary: #80587d;
-  --selection: #dde5f4;
-  --artwork-background: #e8eaf0;
+  /* A soft paper tone rather than near-white, so dark artwork doesn't glare. */
+  --background: #e1dfdb;
+  --surface: #d7d5d0;
+  --foreground: #2c303a;
+  --muted: #545a65;
+  --line: #c9c7c2;
+  --accent-primary: #455d93;
+  --accent-secondary: #82502a;
+  --accent-tertiary: #744e71;
+  --selection: #cbd4e6;
+  --artwork-background: #d6d8de;
   --artwork-foreground: #242a38;
-  --artwork-muted: #596376;
-  --artwork-secondary-background: #f0e9e0;
+  --artwork-muted: #4f596b;
+  --artwork-secondary-background: #ddd5ca;
   --artwork-secondary-foreground: #2b2928;
   --artwork-secondary-muted: var(--accent-secondary);
-  --artwork-tertiary-background: #ece8f0;
+  --artwork-tertiary-background: #d9d4dd;
   --artwork-tertiary-foreground: #2f2935;
   --artwork-tertiary-muted: var(--accent-tertiary);
-  --control-background: rgb(245 244 242 / 90%);
-  --control-border: rgb(34 38 49 / 24%);
-  --episode-hover: #ecebed;
-  --episode-current: #e4e9f3;
-  --scrollbar-thumb: #c1c4cd;
-  --scrollbar-thumb-hover: #8a909e;
+  --control-background: rgb(225 223 219 / 90%);
+  --control-border: rgb(44 48 58 / 22%);
+  --episode-hover: #d7d5d0;
+  --episode-current: #d3d9e4;
+  --scrollbar-thumb: #b1b3ba;
+  --scrollbar-thumb-hover: #858b98;
   --shadow-color: rgb(26 30 40 / 8%);
+  --panel-wash: #f4f2ee;
   --player-background: #090a0e;
   --content-width: 1760px;
   --content-gutter: 48px;
@@ -66,6 +68,7 @@
   --scrollbar-thumb: #545967;
   --scrollbar-thumb-hover: #818797;
   --shadow-color: rgb(0 0 0 / 25%);
+  --panel-wash: #1b1e26;
   --player-background: #090a0e;
 }
 
@@ -97,6 +100,7 @@
     --scrollbar-thumb: #545967;
     --scrollbar-thumb-hover: #818797;
     --shadow-color: rgb(0 0 0 / 25%);
+  --panel-wash: #1b1e26;
     --player-background: #090a0e;
   }
 }
@@ -819,6 +823,7 @@ html:has(.search-dialog[open]) {
   font-weight: 450;
   letter-spacing: -0.08em;
   line-height: 0.98;
+  text-wrap: balance;
 }
 
 .home-hero-copy {
@@ -843,7 +848,11 @@ html:has(.search-dialog[open]) {
   font-size: 13px;
   font-weight: 650;
   text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, gap 160ms ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    gap 160ms ease,
+    transform 120ms ease;
 }
 
 .home-hero-action:hover {
@@ -852,89 +861,55 @@ html:has(.search-dialog[open]) {
   background: rgb(245 244 242 / 20%);
 }
 
-.home-hero-scroll {
-  position: absolute;
-  z-index: 2;
-  right: clamp(24px, 5vw, 72px);
-  bottom: 34px;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: rgb(245 244 242 / 68%);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  text-transform: uppercase;
+.home-hero-action:active {
+  background: rgb(245 244 242 / 30%);
+  transform: scale(0.98);
 }
 
-.home-hero-scroll:hover {
-  color: #f5f4f2;
+/* The ring sits on artwork, so it uses the hero's light text colour in both themes. */
+.home-hero-action:focus-visible {
+  border-radius: 999px;
+  outline-color: #f5f4f2;
+  outline-offset: 4px;
 }
 
-/* Keep the hero artwork present in light mode while retaining text contrast. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .home-hero .home-hero-vignette {
-    background:
-      linear-gradient(90deg, rgb(19 21 27 / 62%) 0%, rgb(19 21 27 / 32%) 30%, transparent 62%),
-      linear-gradient(
-        90deg,
-        var(--background) 0%,
-        transparent 3%,
-        transparent 97%,
-        var(--background) 100%
-      ),
-      linear-gradient(
-        180deg,
-        transparent 0%,
-        transparent 55%,
-        rgb(19 21 27 / 34%) 80%,
-        rgb(19 21 27 / 54%) 100%
-      );
-  }
-}
-
-:root[data-theme="light"] .home-hero .home-hero-vignette {
-  background:
-    linear-gradient(90deg, rgb(19 21 27 / 62%) 0%, rgb(19 21 27 / 32%) 30%, transparent 62%),
+/* Light mode: the artwork itself dissolves into the paper background, as dark
+   mode's vignette does, while a dark scrim keeps the white title legible. */
+:root[data-theme="light"] .home-hero-media {
+  /* Short fade behind the title, a long one on the open side, eased at the
+     bottom so the artwork settles into the page without a grey band. */
+  mask-image:
     linear-gradient(
       90deg,
-      var(--background) 0%,
-      transparent 3%,
-      transparent 97%,
-      var(--background) 100%
+      rgb(0 0 0 / 30%) 0%,
+      #000 6%,
+      #000 66%,
+      rgb(0 0 0 / 55%) 84%,
+      transparent 100%
     ),
     linear-gradient(
       180deg,
-      transparent 0%,
-      transparent 55%,
-      rgb(19 21 27 / 34%) 80%,
-      rgb(19 21 27 / 54%) 100%
+      #000 0%,
+      #000 76%,
+      rgb(0 0 0 / 62%) 87%,
+      rgb(0 0 0 / 22%) 95%,
+      transparent 100%
     );
+  mask-composite: intersect;
 }
 
-:root[data-theme="light"] .home-hero::after {
-  bottom: -40px;
-  height: 40px;
+:root[data-theme="light"] .home-hero .home-hero-vignette {
   background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, var(--background) 30%, transparent) 38%,
-    var(--background) 100%
+    90deg,
+    rgb(19 21 27 / 72%) 0%,
+    rgb(19 21 27 / 50%) 34%,
+    rgb(19 21 27 / 8%) 62%,
+    transparent 80%
   );
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .home-hero::after {
-    bottom: -40px;
-    height: 40px;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      color-mix(in srgb, var(--background) 30%, transparent) 38%,
-      var(--background) 100%
-    );
-  }
+:root[data-theme="light"] .home-hero::after {
+  content: none;
 }
 
 .eyebrow {
@@ -982,6 +957,228 @@ html:has(.search-dialog[open]) {
 .intro-link:hover {
   gap: 13px;
   color: var(--foreground);
+}
+
+.continue-section,
+.continue-placeholder[data-reserved] {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - var(--content-gutter)), var(--content-width));
+  /* Fixed, so the space held before hydration matches the row exactly. */
+  height: 164px;
+  margin-inline: auto;
+  padding-top: 28px;
+}
+
+.continue-heading {
+  display: flex;
+  height: 28px;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.continue-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 520;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.continue-heading p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.continue-heading button {
+  min-height: 28px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 560;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.continue-heading button:hover {
+  background: var(--episode-hover);
+  color: var(--foreground);
+}
+
+.continue-heading button:active {
+  background: var(--episode-current);
+}
+
+.continue-heading button:focus-visible,
+.continue-item:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.continue-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.continue-item {
+  display: flex;
+  height: 94px;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 14px 7px 7px;
+  border-radius: 9px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.continue-item:active {
+  background: var(--episode-current);
+}
+
+.continue-artwork {
+  position: relative;
+  display: grid;
+  width: 64px;
+  height: 80px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--artwork-background);
+  color: var(--artwork-foreground);
+  font-size: 24px;
+}
+
+.continue-artwork img {
+  object-fit: cover;
+}
+
+.continue-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.continue-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.continue-episode {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.continue-play {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: var(--muted);
+  transition: fill 160ms ease, transform 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .continue-item:hover {
+    background: var(--episode-current);
+  }
+
+  .continue-item:hover .continue-play {
+    fill: var(--foreground);
+    transform: translateX(2px);
+  }
+}
+
+/* Below four columns the row becomes a shelf that scrolls sideways, with the
+   next item peeking in. */
+@media (max-width: 1000px) {
+  .continue-list {
+    grid-auto-columns: min(300px, 78%);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    gap: 12px;
+    /* Room for focus rings, which the scroll container would clip. */
+    margin: -5px calc(var(--content-gutter) / -2);
+    padding: 5px calc(var(--content-gutter) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: calc(var(--content-gutter) / 2);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .continue-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .continue-list li {
+    scroll-snap-align: start;
+  }
+
+  /* A lone item has nothing to scroll to, so it takes the full width. */
+  .continue-list:has(> li:only-child) {
+    grid-auto-columns: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .continue-section,
+  .continue-placeholder[data-reserved] {
+    height: 158px;
+    padding-top: 22px;
+  }
+
+  .continue-heading {
+    height: 32px;
+    margin-bottom: 10px;
+  }
+
+  /* No room beside the heading, and half a sentence says nothing. */
+  .continue-heading p {
+    display: none;
+  }
+
+  .continue-heading button {
+    min-height: 32px;
+    margin-right: -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continue-play {
+    transition: none;
+  }
+
+  .continue-item:hover .continue-play {
+    transform: none;
+  }
 }
 
 .series-section {
@@ -1071,15 +1268,6 @@ html:has(.search-dialog[open]) {
   object-fit: cover;
 }
 
-.series-artwork-frame:has(> img)::before {
-  position: absolute;
-  z-index: 1;
-  inset: 55% 0 0;
-  background: linear-gradient(to top, rgb(9 10 14 / 62%), transparent);
-  content: "";
-  pointer-events: none;
-}
-
 .series-artwork-fallback {
   display: flex;
   height: 100%;
@@ -1119,19 +1307,6 @@ html:has(.search-dialog[open]) {
   line-height: 1.15;
 }
 
-.series-artwork-count {
-  position: absolute;
-  z-index: 2;
-  bottom: 16px;
-  left: 16px;
-  color: rgb(255 255 255 / 90%);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 /* Hidden until hover or focus; overlays the row below instead of reflowing it. */
 .series-card-details {
   position: absolute;
@@ -1141,8 +1316,10 @@ html:has(.search-dialog[open]) {
   display: grid;
   gap: 4px;
   padding: 14px 16px 18px;
+  overflow: hidden;
+  isolation: isolate;
   border-radius: 0 0 9px 9px;
-  background: var(--surface);
+  background: var(--panel-wash);
   box-shadow: 0 28px 44px -18px rgb(0 0 0 / 55%);
   opacity: 0;
   visibility: hidden;
@@ -1150,6 +1327,19 @@ html:has(.search-dialog[open]) {
     opacity 160ms ease,
     transform 160ms ease,
     visibility 0s linear 160ms;
+}
+
+/* The panel takes its poster's hue: a blurred, mirrored copy of the artwork is
+   blended in colour mode, so it lends hue and saturation while the theme's
+   panel colour keeps the lightness, and with it the text contrast. */
+.series-card-details-tint {
+  z-index: -1;
+  object-fit: cover;
+  object-position: bottom;
+  filter: blur(24px) saturate(1.8);
+  mix-blend-mode: color;
+  opacity: 0.75;
+  transform: scale(1.4, -1.4);
 }
 
 .series-card-play {
@@ -1186,6 +1376,33 @@ html:has(.search-dialog[open]) {
   line-height: 1.35;
 }
 
+/* Same colours in both themes, because it sits on artwork rather than the page.
+   Bottom corner, since most posters carry their title art at the top. */
+.series-card-badge {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #f4f2ee;
+  color: #13151b;
+  font-size: 12px;
+  font-weight: 640;
+  line-height: 1.25;
+}
+
+.series-card-badge[data-badge="new-episode"] {
+  background: #e7b673;
+}
+
+.series-card-facts {
+  color: var(--foreground);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+}
+
 .series-card-tags {
   color: var(--muted);
   font-size: 11px;
@@ -1219,8 +1436,22 @@ html:has(.search-dialog[open]) {
   line-height: 1.4;
 }
 
+.series-card-copy .series-card-facts,
 .series-card-copy .series-card-tags {
   margin: 3px 0 0;
+}
+
+/* Touch screens never open the hover panel, so its synopsis becomes a short hook here. */
+.series-card-hook {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .series-card:active .series-artwork-frame {
@@ -1228,6 +1459,10 @@ html:has(.search-dialog[open]) {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .series-card-hook {
+    display: none;
+  }
+
   /* A short intent delay so sweeping across the shelf doesn't pop every card open. */
   .series-card:hover,
   .series-card:focus-visible {
@@ -1289,6 +1524,12 @@ html:has(.search-dialog[open]) {
   .series-grid:has(.series-card:hover) .series-card:not(:hover) .series-artwork-frame,
   .series-grid:has(.series-card:focus-visible) .series-card:not(:focus-visible) .series-artwork-frame {
     filter: brightness(0.45) saturate(0.7);
+    transition-delay: 220ms;
+  }
+
+  .series-grid:has(.series-card:hover) .series-card:not(:hover) .series-card-copy,
+  .series-grid:has(.series-card:focus-visible) .series-card:not(:focus-visible) .series-card-copy {
+    opacity: 0.45;
     transition-delay: 220ms;
   }
 }
@@ -3887,9 +4128,29 @@ textarea.feedback-input {
     font-size: 15px;
   }
 
-  .home-hero-scroll {
-    right: 24px;
-    bottom: 28px;
+  /* The text block spans the width on phones, so its scrim runs top to bottom. */
+  :root[data-theme="light"] .home-hero .home-hero-vignette {
+    background: linear-gradient(
+      180deg,
+      rgb(19 21 27 / 18%) 0%,
+      rgb(19 21 27 / 30%) 30%,
+      rgb(19 21 27 / 68%) 56%,
+      rgb(19 21 27 / 68%) 100%
+    );
+  }
+
+  /* The title spans the width on phones, so both sides get the same short fade. */
+  :root[data-theme="light"] .home-hero-media {
+    mask-image:
+      linear-gradient(90deg, rgb(0 0 0 / 30%), #000 6%, #000 94%, rgb(0 0 0 / 30%)),
+      linear-gradient(
+        180deg,
+        #000 0%,
+        #000 80%,
+        rgb(0 0 0 / 55%) 90%,
+        rgb(0 0 0 / 18%) 96%,
+        transparent 100%
+      );
   }
 
   .series-section {
@@ -3903,12 +4164,6 @@ textarea.feedback-input {
   .series-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 14px;
-  }
-
-  .series-artwork-count {
-    bottom: 12px;
-    left: 12px;
-    font-size: 10px;
   }
 
   .section-heading {

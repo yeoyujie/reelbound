@@ -70,6 +70,12 @@ export type SearchResults = {
   episodes: EpisodeResult[];
 };
 
+/**
+ * Longest query that is checked for an episode reference. Some of those
+ * patterns are quadratic, so unbounded input could block the server.
+ */
+export const MAX_QUERY_LENGTH = 200;
+
 const languages: SearchLanguage[] = ["en", "zh"];
 const hanPattern = /\p{Script=Han}/u;
 const wordCharacterPattern = /[\p{L}\p{N}]/u;
@@ -268,6 +274,8 @@ const trailingNumberPattern = /(?:^|\s)(\d+)$/;
  * "season 2 episode 3", "第12集" or "第二季第三集".
  */
 export function parseEpisodeReference(query: string): EpisodeReference | null {
+  if (query.length > MAX_QUERY_LENGTH) return null;
+
   let rest = normalize(query).trim();
   let season: number | undefined;
   let episode: number | undefined;

@@ -72,5 +72,22 @@ export const DoomsdayMountainLodge: Series = {
       title: { en: "Dud Detonators Dug Out of the Mudslide!", zh: "泥石流里刨出哑火雷管！" },
       videoId: "7705087484836842793",
     },
+    {
+      season: 2,
+      title: { en: "The Truth About the Basement", zh: "揭开地下室的真相" },
+      videoId: "7707856290554400027",
+    },
+    {
+      season: 2,
+      part: 1,
+      title: { en: "The Secret Kept Deep in the Dark", zh: "黑暗深处圈养的秘密" },
+      videoId: "7710216322830961970",
+    },
+    {
+      season: 2,
+      part: 2,
+      title: { en: "The Mother and Black Bears Besiege the School", zh: "母体携黑熊围死小学" },
+      videoId: "7713070822516084018",
+    },
   ],
 };

@@ -100,6 +100,8 @@ export function VideoPlayer({ source, title }: VideoPlayerProps) {
             transformOrigin: "top left",
             visibility: scale > 0 ? "visible" : "hidden",
           } as CSSProperties}
+          // Leaves out top navigation, so the player can't send this tab elsewhere.
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation"
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           scrolling="no"
           referrerPolicy="unsafe-url"

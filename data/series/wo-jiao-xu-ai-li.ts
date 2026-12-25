@@ -9,6 +9,7 @@ export const ANameOfHerOwn: Series = {
     en: "Allie leaves her small hometown for Qingchuan, carrying a dream of music and the stage. As opportunity, ambition, and relationships complicate the climb, she must decide what success means on her own terms.",
     zh: "许爱丽从小城来到晴川，想靠近音乐与舞台。机会、野心与感情接踵而来，她一边追梦，一边寻找属于自己的位置与选择。",
   },
+  completeSeason: 2,
   episodes: [
     {
       description: {

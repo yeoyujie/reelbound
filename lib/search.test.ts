@@ -122,6 +122,19 @@ describe("parseEpisodeReference", () => {
     assert.equal(parseEpisodeReference("重回200斤"), null);
     assert.equal(parseEpisodeReference("nova"), null);
   });
+
+  it("returns null for a run of digits over 200 characters", () => {
+    assert.equal(parseEpisodeReference("1".repeat(201)), null);
+  });
+
+  it("returns null for a run of whitespace over 200 characters", () => {
+    assert.equal(parseEpisodeReference("e" + " ".repeat(200) + "1"), null);
+  });
+
+  it("still parses a query of exactly 200 characters", () => {
+    const name = "x".repeat(197);
+    assert.deepEqual(parseEpisodeReference(name + " 12"), { episode: 12, season: undefined, rest: name });
+  });
 });
 
 describe("searchCatalog", () => {

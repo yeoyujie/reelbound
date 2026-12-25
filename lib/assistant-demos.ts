@@ -7,6 +7,7 @@ import {
   tagList,
   type Locale,
 } from "@/lib/i18n";
+import { countEpisodes } from "@/lib/series-facts";
 
 /** One question and the catalogue result an assistant gets back through the MCP server. */
 export type AssistantDemo = {
@@ -43,7 +44,7 @@ export function getAssistantDemos(locale: Locale): AssistantDemo[] {
     const meta =
       "episode" in answer
         ? [episodeLabel(series, item, locale), item.episode.title && localizedText(item.episode.title, locale)]
-        : [...tagList(series.tags, locale), `${series.episodes.length} ${dictionary.episodes}`];
+        : [...tagList(series.tags, locale), `${countEpisodes(series)} ${dictionary.episodes}`];
 
     return {
       label: dictionary.assistantDemoLabels[index],

@@ -9,6 +9,7 @@ export const TheLaidOffGirl: Series = {
     en: "Being pretty gets you seen, but it won't get you respected. Taozi learns that the hard way in a world where anyone can be cut. Refusing shortcuts and refusing to be owned, she works her way from the edge of the frame toward the centre across two seasons. Realistic, sharp, and quietly savage.",
     zh: "漂亮能让你被看见，却不一定让你被尊重。桃子在一个人人都可能被“裁掉”的世界里，拒绝捷径，也拒绝被任何人占有，一步步从画面边缘走向中心。两季故事，真实、尖锐，又安静得锋利。",
   },
+  completeSeason: 2,
   episodes: [
     {
       description: {

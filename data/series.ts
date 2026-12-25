@@ -9,6 +9,7 @@ import type {
 } from "./series/types";
 
 import { ANameOfHerOwn } from "./series/wo-jiao-xu-ai-li";
+import { CrisisRules } from "./series/gong-guan-fa-ze";
 import { DoomsdayMountainLodge } from "./series/mo-ri-shan-su";
 import { BackAt100KilosIDebutAsTheCenter } from "./series/chong-hui-200-jin-wo-c-wei-chu-dao";
 import { HowToBeYourOwnLittleSister } from "./series/lin-man-bu-man";
@@ -20,6 +21,11 @@ import { SuddenlyRichFamily } from "./series/bao-fu-yi-jia-ren";
 import { TheAgeOfNewSpecies } from "./series/gui-xu";
 import { TheLaidOffGirl } from "./series/bei-cai-diao-de-nv-hai";
 import { TheLongLifeInitiative } from "./series/mi-shou-ji-hua";
+import { Millie } from "./series/zhao-di";
+import { InfiniteRevival } from "./series/wu-xian-fu-huo";
+import { Blightslayers } from "./series/shi-mie-zhe";
+import { TheApocalypseIsAGame } from "./series/gou-dao-zhong-ren";
+import { RentedRoomSuperstar } from "./series/chu-zu-wu-li-de-ding-liu";
 
 /**
  * Ordered series catalogue. Move entries here to change their homepage order.
@@ -27,15 +33,21 @@ import { TheLongLifeInitiative } from "./series/mi-shou-ji-hua";
  */
 export const seriesCatalog: Series[] = [
   TheLaidOffGirl,
-  TheAgeOfNewSpecies,
   Nova,
-  DoomsdayMountainLodge,
   SuddenlyRichFamily,
+  Blightslayers,
+  OvernightStar,
+  TheAgeOfNewSpecies,
+  CrisisRules,
+  InfiniteRevival,
+  DoomsdayMountainLodge,
   ANameOfHerOwn,
+  Millie,
+  TheApocalypseIsAGame,
+  RentedRoomSuperstar,
+  TheLongLifeInitiative,
   FileZero,
   HowToBeYourOwnLittleSister,
-  TheLongLifeInitiative,
-  OvernightStar,
   ArenaEarth,
   BackAt100KilosIDebutAsTheCenter,
 ];

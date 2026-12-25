@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { seriesCatalog } from "@/data/series";
 import { EpisodeList } from "@/components/episode-list";
 import { findEpisode, getStoryEpisodes } from "@/lib/episodes";
-import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
+import { getDictionary, isLocale, localizedText, type Locale } from "@/lib/i18n";
 
 export function EpisodeSidebar() {
   const { lang, slug, episode: episodeParam } = useParams<{
@@ -25,8 +25,8 @@ export function EpisodeSidebar() {
     <aside className="episode-sidebar" aria-labelledby="episode-list-title">
       <div className="episode-list-heading">
         <div>
-          <p className="eyebrow">{dictionary.series}</p>
-          <h2 id="episode-list-title">{dictionary.episodes}</h2>
+          <p className="eyebrow">{localizedText(series.title, locale)}</p>
+          <h2 id="episode-list-title">{dictionary.episodeListTitle}</h2>
         </div>
         <span>{getStoryEpisodes(series).length || series.episodes.length}</span>
       </div>
